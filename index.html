@@ -1,117 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075985">
-<title>دستیار هوشمند شیلات</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#eff6f8;color:#183344}
-header{background:#075985;color:white;padding:25px 18px;border-radius:0 0 25px 25px}
-header h2{margin:0 0 8px}
-header p{margin:0;font-size:13px}
-main{padding:18px;max-width:600px;margin:auto}
-.card{background:white;padding:17px;border-radius:16px;margin-bottom:14px;box-shadow:0 3px 12px #0000000c}
-.card h3{margin-top:0;color:#075985}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-input,select,textarea,button{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-family:inherit;margin-top:8px}
-button{background:#087e9b;color:white;border:0;font-weight:bold;cursor:pointer}
-.result{background:#e0f2fe;padding:12px;border-radius:10px;margin-top:10px}
-small{color:#64748b}
-</style>
+<meta name="description" content="دستیار هوشمند مسئول فنی شیلات">
+<title>دستیار هوشمند مسئول فنی شیلات | نسخه ۰.۳</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-<h2>🐟 دستیار هوشمند شیلات</h2>
-<p>سامانه تخصصی مدیریت و پایش مزارع پرورش ماهی</p>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">🐟</div><div><h1>دستیار هوشمند مسئول فنی شیلات</h1><p>سامانه مدیریت و پایش مزارع پرورش ماهی</p></div></div>
+  <div class="top-actions"><span class="local-pill">● حالت محلی و آفلاین</span><button class="btn light" id="backupBtn">پشتیبان‌گیری</button></div>
 </header>
-<main>
-<div class="card">
-<h3>📊 داشبورد مسئول فنی</h3>
-<p>به دستیار تخصصی مزرعه خوش آمدید.</p>
-<div class="grid">
-<div class="result">🌡️<br>پایش دما</div>
-<div class="result">💧<br>کیفیت آب</div>
-<div class="result">🐠<br>مدیریت پرورش</div>
-<div class="result">📋<br>گزارش فنی</div>
-</div>
-</div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-label">مدیریت مزرعه</div>
+  <button class="nav active" data-page="dashboard">▦ <span>داشبورد</span></button>
+  <button class="nav" data-page="units">⌂ <span>واحدهای پرورشی</span></button>
+  <button class="nav" data-page="ponds">▤ <span>حوضچه‌ها</span></button>
+  <div class="side-label">پایش و ارزیابی</div>
+  <button class="nav" data-page="water">◉ <span>کیفیت آب</span></button>
+  <button class="nav" data-page="production">♧ <span>پرورش و تغذیه</span></button>
+  <button class="nav" data-page="visits">▣ <span>بازدیدها و چک‌لیست</span></button>
+  <button class="nav" data-page="defects">⚑ <span>نواقص و اقدامات اصلاحی</span></button>
+  <button class="nav" data-page="equipment">⚙ <span>تجهیزات</span></button>
+  <div class="side-label">ابزارها</div>
+  <button class="nav" data-page="calculator">∑ <span>محاسبات فنی</span></button>
+  <button class="nav" data-page="reports">▧ <span>گزارش‌ها و پشتیبان</span></button>
+  <div class="sidebar-foot">نسخه ۰.۳ آزمایشی<br><small>اطلاعات فقط روی همین دستگاه ذخیره می‌شود.</small></div>
+</aside>
+<main class="content">
+  <div id="pageTitle" class="page-heading"><div><h2>داشبورد</h2><p>نمای کلی وضعیت واحدهای تحت نظارت</p></div><span id="today"></span></div>
+  <section id="page-dashboard" class="page active">
+    <div class="stats">
+      <article class="stat"><span>واحدهای پرورشی</span><strong id="statUnits">۰</strong><small>ثبت‌شده در سامانه</small></article>
+      <article class="stat"><span>حوضچه‌ها</span><strong id="statPonds">۰</strong><small>در تمام واحدها</small></article>
+      <article class="stat"><span>بازدیدهای ثبت‌شده</span><strong id="statVisits">۰</strong><small>سوابق بازدید</small></article>
+      <article class="stat warning"><span>نواقص باز</span><strong id="statDefects">۰</strong><small>نیازمند پیگیری</small></article>
+    </div>
+    <div class="grid two">
+      <article class="panel"><div class="panel-head"><h3>دسترسی سریع</h3></div><div class="quick-grid">
+        <button class="quick" data-go="units">＋<b>ثبت واحد جدید</b><small>تعریف مزرعه و مالک</small></button>
+        <button class="quick" data-go="water">◉<b>ثبت کیفیت آب</b><small>پارامترهای آب حوضچه</small></button>
+        <button class="quick" data-go="visits">▣<b>ثبت بازدید</b><small>فرم ارزیابی فنی</small></button>
+        <button class="quick" data-go="defects">⚑<b>ثبت نقص</b><small>پیگیری اقدام اصلاحی</small></button>
+      </div></article>
+      <article class="panel"><div class="panel-head"><h3>آخرین فعالیت‌ها</h3></div><div id="recentList" class="empty">هنوز فعالیتی ثبت نشده است.</div></article>
+    </div>
+    <article class="panel"><div class="panel-head"><h3>یادآوری مهم</h3></div><p class="notice">این نسخه برای ثبت و مدیریت محلی اطلاعات است. هشدارهای کیفیت آب صرفاً غربالگری اولیه هستند و باید با توجه به گونه، وزن، مرحله پرورش و شرایط واقعی مزرعه تفسیر شوند.</p></article>
+  </section>
 
-<div class="card">
-<h3>🌡️ ثبت کیفیت آب</h3>
-<label>دمای آب (درجه سانتی‌گراد)</label>
-<input id="temp" type="number" step="0.1" placeholder="مثلاً 18">
-<label>اکسیژن محلول (mg/L)</label>
-<input id="oxygen" type="number" step="0.1" placeholder="مثلاً 7">
-<label>میزان pH</label>
-<input id="ph" type="number" step="0.1" placeholder="مثلاً 7.5">
-<button onclick="checkWater()">بررسی اطلاعات</button>
-<div id="waterResult"></div>
-</div>
-
-<div class="card">
-<h3>🍽️ محاسبه خوراک روزانه</h3>
-<label>تعداد ماهی</label>
-<input id="count" type="number" placeholder="تعداد">
-<label>میانگین وزن هر ماهی (گرم)</label>
-<input id="weight" type="number" placeholder="گرم">
-<label>درصد خوراک روزانه از وزن زیستی</label>
-<input id="rate" type="number" step="0.1" placeholder="مثلاً 1.5">
-<button onclick="feedCalc()">محاسبه خوراک</button>
-<div id="feedResult"></div>
-</div>
-
-<div class="card">
-<h3>📋 ثبت گزارش بازدید</h3>
-<textarea id="report" rows="4" placeholder="مشاهدات، وضعیت استخر و اقدامات انجام‌شده..."></textarea>
-<button onclick="saveReport()">ثبت گزارش</button>
-<div id="reportResult"></div>
-</div>
-
-<small>نسخه اولیه آزمایشی | اطلاعات ثبت‌شده فقط در همین مرورگر نگهداری می‌شوند.</small>
+  <section id="page-units" class="page">
+    <div class="section-toolbar"><div><h3>پرونده واحدهای پرورشی</h3><p>اطلاعات پایه مزارع و مالکان</p></div><button class="btn primary" id="addUnit">＋ ثبت واحد</button></div>
+    <div id="unitsList" class="data-list"></div>
+  </section>
+  <section id="page-ponds" class="page">
+    <div class="section-toolbar"><div><h3>مدیریت حوضچه‌ها</h3><p>مشخصات سازه و ظرفیت هر حوضچه</p></div><button class="btn primary" id="addPond">＋ ثبت حوضچه</button></div>
+    <div id="pondsList" class="data-list"></div>
+  </section>
+  <section id="page-water" class="page">
+    <div class="section-toolbar"><div><h3>پایش کیفیت آب</h3><p>ثبت داده‌های فیزیکی و شیمیایی آب</p></div><button class="btn primary" id="addWater">＋ ثبت داده آب</button></div>
+    <div id="waterList" class="data-list"></div>
+  </section>
+  <section id="page-production" class="page">
+    <div class="section-toolbar"><div><h3>پرورش و تغذیه</h3><p>ثبت زیست‌توده، خوراک، رشد و تلفات</p></div><button class="btn primary" id="addProduction">＋ ثبت عملکرد</button></div>
+    <div id="productionList" class="data-list"></div>
+  </section>
+  <section id="page-visits" class="page">
+    <div class="section-toolbar"><div><h3>بازدید و چک‌لیست فنی</h3><p>ثبت بازدید، وضعیت عمومی و موارد ارزیابی</p></div><button class="btn primary" id="addVisit">＋ ثبت بازدید</button></div>
+    <div id="visitsList" class="data-list"></div>
+  </section>
+  <section id="page-defects" class="page">
+    <div class="section-toolbar"><div><h3>نواقص و اقدامات اصلاحی</h3><p>پرونده مستقل برای هر نقص و پیگیری آن</p></div><button class="btn primary" id="addDefect">＋ ثبت نقص</button></div>
+    <div id="defectsList" class="data-list"></div>
+  </section>
+  <section id="page-equipment" class="page">
+    <div class="section-toolbar"><div><h3>تجهیزات و نگهداری</h3><p>ثبت وضعیت پمپ، فیلتر، هواده و سرویس</p></div><button class="btn primary" id="addEquipment">＋ ثبت تجهیز</button></div>
+    <div id="equipmentList" class="data-list"></div>
+  </section>
+  <section id="page-calculator" class="page">
+    <div class="grid two">
+      <article class="panel"><h3>محاسبه زیست‌توده و خوراک</h3>
+        <label>تعداد ماهی (قطعه)<input id="calcCount" type="number" min="0" placeholder="مثلاً ۱۲۰۰۰"></label>
+        <label>میانگین وزن (گرم)<input id="calcWeight" type="number" min="0" step="0.1" placeholder="مثلاً ۲۵۰"></label>
+        <label>درصد خوراک روزانه از زیست‌توده<input id="calcRate" type="number" min="0" step="0.1" placeholder="مثلاً ۱.۵"></label>
+        <button class="btn primary" id="runFeed">محاسبه</button><div id="feedAnswer" class="answer">نتیجه محاسبه اینجا نمایش داده می‌شود.</div>
+      </article>
+      <article class="panel"><h3>محاسبه ضریب تبدیل غذایی (FCR)</h3>
+        <label>مقدار خوراک مصرف‌شده (کیلوگرم)<input id="fcrFeed" type="number" min="0" step="0.01"></label>
+        <label>افزایش زیست‌توده (کیلوگرم)<input id="fcrGain" type="number" min="0" step="0.01"></label>
+        <button class="btn primary" id="runFcr">محاسبه FCR</button><div id="fcrAnswer" class="answer">FCR = خوراک مصرفی ÷ افزایش زیست‌توده</div>
+      </article>
+    </div>
+  </section>
+  <section id="page-reports" class="page">
+    <article class="panel"><h3>گزارش و پشتیبان‌گیری</h3><p>از اطلاعات ثبت‌شده خروجی JSON تهیه کنید و در محل امن نگهداری کنید. برای بازیابی، فایل پشتیبان همین نرم‌افزار را انتخاب کنید.</p>
+      <div class="button-row"><button class="btn primary" id="exportBtn">دریافت نسخه پشتیبان JSON</button><label class="btn secondary file-label">بازیابی نسخه پشتیبان<input id="importFile" type="file" accept=".json,application/json" hidden></label><button class="btn secondary" id="printBtn">چاپ گزارش خلاصه</button></div>
+      <div class="notice">توجه: این نسخه هنوز همگام‌سازی ابری، ورود کاربر، اشتراک‌گذاری، لینک امن تصاویر یا پشتیبان‌گیری خودکار سروری ندارد. فایل پشتیبان را در دستگاه دیگری نیز می‌توانید بازیابی کنید.</div>
+    </article>
+    <article class="panel"><h3>خلاصه اطلاعات ثبت‌شده</h3><div id="summaryTable"></div></article>
+  </section>
 </main>
-
-<script>
-function checkWater(){
-const t=Number(document.getElementById('temp').value);
-const o=Number(document.getElementById('oxygen').value);
-const p=Number(document.getElementById('ph').value);
-if(![t,o,p].every(Number.isFinite)||!document.getElementById('temp').value||!document.getElementById('oxygen').value||!document.getElementById('ph').value){
-document.getElementById('waterResult').innerHTML='لطفاً هر سه شاخص را وارد کنید.';
-return;
-}
-let alerts=[];
-if(o<5)alerts.push('اکسیژن پایین است و نیاز به بررسی فوری دارد.');
-if(p<6.5||p>8.5)alerts.push('pH خارج از محدوده عمومی مورد انتظار است.');
-if(t<5||t>30)alerts.push('دمای ثبت‌شده نیازمند بررسی با توجه به گونه ماهی است.');
-document.getElementById('waterResult').innerHTML='<div class="result">'+(alerts.length?alerts.join('<br>'):'هشدار اولیه بر اساس حدود عمومی ثبت نشد.')+'<br><small>این بررسی جایگزین ارزیابی تخصصی گونه، مرحله رشد و شرایط مزرعه نیست.</small></div>';
-}
-function feedCalc(){
-const n=Number(document.getElementById('count').value);
-const w=Number(document.getElementById('weight').value);
-const r=Number(document.getElementById('rate').value);
-if(!(n>0&&w>0&&r>0)){
-document.getElementById('feedResult').innerHTML='مقادیر معتبر وارد کنید.';
-return;
-}
-const biomass=n*w/1000;
-const feed=biomass*r/100;
-document.getElementById('feedResult').innerHTML='<div class="result">زیست‌توده: '+biomass.toFixed(2)+' کیلوگرم<br>خوراک تخمینی روزانه: '+feed.toFixed(2)+' کیلوگرم</div>';
-}
-function saveReport(){
-const value=document.getElementById('report').value.trim();
-if(!value){alert('متن گزارش را وارد کنید');return;}
-try{
-const reports=JSON.parse(localStorage.getItem('fishReports')||'[]');
-reports.push({text:value,date:new Date().toLocaleString('fa-IR')});
-localStorage.setItem('fishReports',JSON.stringify(reports));
-document.getElementById('reportResult').innerHTML='گزارش در همین مرورگر ذخیره شد.';
-document.getElementById('report').value='';
-}catch(e){
-document.getElementById('reportResult').innerHTML='ذخیره‌سازی در این مرورگر امکان‌پذیر نیست.';
-}
-}
-</script>
-</body>
-</html>
+</div>
+<div id="modal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle">فرم ثبت اطلاعات</h3><button class="icon-btn" id="closeModal" aria-label="بستن">×</button></div><form id="recordForm"><div id="formFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">انصراف</button><button type="submit" class="btn primary">ذخیره اطلاعات</button></div></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
